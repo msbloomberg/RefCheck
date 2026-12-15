@@ -15,7 +15,7 @@ You do not need to install Python.
 
 ## Download
 
-Download the latest version from the Releases page of this project.
+Download the latest version from the Releases page of this project (to the right).
 
 - Windows: RefCheck.exe
 - Mac: RefCheck-macos.zip (double-click to unzip, which gives you RefCheck.app)
@@ -82,7 +82,3 @@ Crossref, OpenAlex, Semantic Scholar and Open Library (for books).
 ## License
 
 The code is released under the MIT License (see the LICENSE file). This guide is released under CC BY 4.0.
-
-## Contact
-
-Questions or problems: add your name and contact details here.
