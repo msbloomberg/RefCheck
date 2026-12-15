@@ -28,6 +28,7 @@ The Status column uses words, and the cell is also color-filled. The words are t
 ## The columns
 
 | Column | What it tells you |
+|---|---|
 | # | The reference's position in your list. |
 | Reference (as submitted) | Your text, exactly as RefCheck read it.|
 | Status | One of the four statuses above. |
