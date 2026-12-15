@@ -1,6 +1,6 @@
 # Interpreting your RefCheck spreadsheet
 
-This guide explains how to read the Excel report RefCheck creates. For installing and running RefCheck, see the project README.
+This guide explains how to read the Excel report RefCheck creates. For installing and running RefCheck, see the project [README](README.md).
 
 ## The main idea
 
