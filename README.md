@@ -49,6 +49,8 @@ The Excel file has these tabs:
 
 The APA checks are rough guidelines. For example, RefCheck cannot see italics in a plain-text file. Always confirm flagged items by hand.
 
+See the file [Interpreting Results](Interpreting_results.md) for more information about the Excel file.
+
 ## Why RefCheck asks for your email
 
 RefCheck looks up each reference in free, public services that libraries and researchers share. Each service gets a very large number of requests.
