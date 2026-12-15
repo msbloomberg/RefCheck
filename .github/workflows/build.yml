@@ -1,10 +1,13 @@
-name: Build RefCheck
+name: Build and release RefCheck
 
 on:
   workflow_dispatch:
   push:
     tags:
       - "v*"
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -19,11 +22,9 @@ jobs:
     runs-on: ${{ matrix.os }}
 
     steps:
-      - name: Check out code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
@@ -42,9 +43,13 @@ jobs:
         if: runner.os == 'macOS'
         run: pyinstaller --windowed --clean --name RefCheck --collect-data docx refcheck_gui.py
 
-      - name: Zip the Mac app
+      - name: Make DMG (macOS)
         if: runner.os == 'macOS'
-        run: ditto -c -k --sequesterRsrc --keepParent dist/RefCheck.app dist/RefCheck-macos.zip
+        run: |
+          mkdir stage
+          cp -R dist/RefCheck.app stage/
+          ln -s /Applications stage/Applications
+          hdiutil create -volname "RefCheck" -srcfolder stage -ov -format UDZO dist/RefCheck-macos.dmg
 
       - name: Upload Windows artifact
         if: runner.os == 'Windows'
@@ -53,13 +58,31 @@ jobs:
           name: ${{ matrix.artifact }}
           path: dist/RefCheck.exe
           if-no-files-found: error
-          retention-days: 14
 
       - name: Upload macOS artifact
         if: runner.os == 'macOS'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
-          path: dist/RefCheck-macos.zip
+          path: dist/RefCheck-macos.dmg
           if-no-files-found: error
-          retention-days: 14
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release-files
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release-files/RefCheck.exe
+            release-files/RefCheck-macos.dmg
