@@ -9,3 +9,9 @@ sites/site*/public/theme/
 textpattern/
 HISTORY.txt
 README.txt
+build/
+dist/
+*.spec
+__pycache__/
+venv/
+*.xlsx
