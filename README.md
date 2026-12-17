@@ -2,7 +2,7 @@
 
 RefCheck reads the reference list in a paper and checks each reference against free scholarly databases. For every reference it reports whether the work could be found, whether it has been retracted, and whether the formatting looks like APA 7. Results go into an Excel file saved next to your paper.
 
-RefCheck is a screening tool. It helps you spot references that need a closer look. It does not replace reading and verifying your sources.
+## RefCheck is a screening tool. It helps you spot references that need a closer look. It does not replace reading and verifying your sources.
 
 ## What you need
 
